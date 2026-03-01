@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Control - Salones</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        #salones-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .salon-card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            padding: 20px;
+            text-align: center;
+        }
+        .salon-card h2 {
+            margin-top: 0;
+            color: #444;
+        }
+        .btn-group {
+            margin: 15px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .btn-row {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+        button {
+            border: none;
+            border-radius: 5px;
+            padding: 10px 15px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: opacity 0.2s;
+            flex: 1;
+        }
+        button:hover {
+            opacity: 0.8;
+        }
+        /* Colores de los botones según tus instrucciones */
+        .btn-clima-on { background-color: #007bff; } /* Azul */
+        .btn-clima-off { background-color: #dc3545; } /* Rojo */
+        .btn-tv-on { background-color: #28a745; } /* Verde */
+        .btn-tv-off { background-color: #dc3545; } /* Rojo */
+        
+        .section-title {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 5px;
+            text-align: left;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Panel de Control de Salones</h1>
+    <div id="salones-container"></div>
+
+    <script>
+        // Seleccionamos el contenedor principal
+        const container = document.getElementById('salones-container');
+
+        // Bucle para crear los 21 salones
+        for (let i = 1; i <= 21; i++) {
+            // Creamos la tarjeta del salón
+            const card = document.createElement('div');
+            card.className = 'salon-card';
+
+            // Insertamos el HTML interno de cada tarjeta
+            card.innerHTML = `
+                <h2>Salón ${i}</h2>
+                
+                <div class="btn-group">
+                    <div class="section-title">Control de Clima</div>
+                    <div class="btn-row">
+                        <button class="btn-clima-on" onclick="accion('Salón ${i}', 'Encender Clima')">Encender</button>
+                        <button class="btn-clima-off" onclick="accion('Salón ${i}', 'Apagar/Cambiar Temp Clima')">Apagar / Temp</button>
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <div class="section-title">Control de TV</div>
+                    <div class="btn-row">
+                        <button class="btn-tv-on" onclick="accion('Salón ${i}', 'Encender TV')">Encender TV</button>
+                        <button class="btn-tv-off" onclick="accion('Salón ${i}', 'Control/HDMI TV')">Control / HDMI</button>
+                    </div>
+                </div>
+            `;
+
+            // Añadimos la tarjeta al contenedor
+            container.appendChild(card);
+        }
+
+        // Función simulada para las acciones de los botones
+        function accion(salon, accion) {
+            console.log(`Ejecutando: [${accion}] en el [${salon}]`);
+            alert(`Ejecutando: ${accion} en el ${salon}`);
+        }
+    </script>
+</body>
+</html>
